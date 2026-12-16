@@ -32,14 +32,14 @@ internal class CalendarEvents {
     static let shared = CalendarEvents()
     
     // posted on the main queue when the events to display may have changed
-    static let changed = Notification.Name("eu.exelban.Stats.Clock.calendarEvents.changed")
+    static let changed = Notification.Name("net.tekgnosis.allstatus.Clock.calendarEvents.changed")
     // posted on the main queue when the list of calendars or the access state may have changed
-    static let sourcesChanged = Notification.Name("eu.exelban.Stats.Clock.calendarEvents.sourcesChanged")
+    static let sourcesChanged = Notification.Name("net.tekgnosis.allstatus.Clock.calendarEvents.sourcesChanged")
     
     static let limits: [Int] = [3, 5, 8, 10, 15, 20]
     
     private let title: String = ModuleType.clock.stringValue
-    private let queue = DispatchQueue(label: "eu.exelban.Stats.Clock.calendarEvents", qos: .utility)
+    private let queue = DispatchQueue(label: "net.tekgnosis.allstatus.Clock.calendarEvents", qos: .utility)
     private lazy var store: EKEventStore = EKEventStore()
     private var observer: NSObjectProtocol?
     

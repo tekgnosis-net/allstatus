@@ -343,7 +343,7 @@ extension AppDelegate {
             
             self.menuBarItem = NSStatusBar.system.statusItem(withLength: AppIcon.size.width)
             DispatchQueue.main.async(execute: {
-                self.menuBarItem?.autosaveName = "Stats"
+                self.menuBarItem?.autosaveName = "AllStatus"
             })
             self.menuBarItem?.button?.addSubview(AppIcon())
             
