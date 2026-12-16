@@ -268,6 +268,7 @@ public class SystemStats {
     }
     
     public func start() {
+        guard Fork.remoteAvailable else { return }
         if self.remoteEnabled {
             self.mqtt.connect()
         } else {
@@ -1206,7 +1207,7 @@ class MQTTManager: NSObject {
         self.session = URLSession(configuration: .default, delegate: self, delegateQueue: delegateQueue)
         
         self.reachability.reachable = { [weak self] in
-            if SystemStats.shared.auth.hasCredentials() {
+            if Fork.remoteAvailable && SystemStats.shared.auth.hasCredentials() {
                 self?.connect()
             }
         }
@@ -1674,7 +1675,7 @@ private protocol LoginKeychainAccess {
 }
 
 enum RemoteKeychain {
-    private static let service = (Bundle.main.bundleIdentifier ?? "eu.exelban.Stats") + ".remote"
+    private static let service = (Bundle.main.bundleIdentifier ?? "net.tekgnosis.allstatus") + ".remote"
     private static let account = "credentials"
     
     private static let access: LoginKeychainAccess.Type = RemoteKeychain.self

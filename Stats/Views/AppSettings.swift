@@ -49,11 +49,11 @@ class ApplicationSettings: NSStackView {
     
     private var systemWidgetsUpdatesState: Bool {
         get {
-            let userDefaults = UserDefaults(suiteName: "\(Bundle.main.object(forInfoDictionaryKey: "TeamId") as! String).eu.exelban.Stats.widgets")
+            let userDefaults = UserDefaults(suiteName: "\(Bundle.main.object(forInfoDictionaryKey: "TeamId") as! String).net.tekgnosis.allstatus.widgets")
             return userDefaults?.bool(forKey: "systemWidgetsUpdates_state") ?? false
         }
         set {
-            let userDefaults = UserDefaults(suiteName: "\(Bundle.main.object(forInfoDictionaryKey: "TeamId") as! String).eu.exelban.Stats.widgets")
+            let userDefaults = UserDefaults(suiteName: "\(Bundle.main.object(forInfoDictionaryKey: "TeamId") as! String).net.tekgnosis.allstatus.widgets")
             userDefaults?.set(newValue, forKey: "systemWidgetsUpdates_state")
         }
     }
@@ -196,7 +196,9 @@ class ApplicationSettings: NSStackView {
             PreferencesRow(component: self.buttonView(#selector(self.logoutFromRemote), text: localizedString("Sign out"))),
             PreferencesRow(component: self.buttonView(#selector(self.deregisterFromRemote), text: localizedString("Deregister")))
         ])
-        scrollView.stackView.addArrangedSubview(self.remoteView!)
+        if Fork.remoteAvailable {
+            scrollView.stackView.addArrangedSubview(self.remoteView!)
+        }
         for row in 1...8 {
             self.remoteView?.setRowVisibility(row, newState: false)
         }
@@ -288,7 +290,7 @@ class ApplicationSettings: NSStackView {
     
     private func informationView() -> NSView {
         let view = NSStackView()
-        view.heightAnchor.constraint(equalToConstant: 220).isActive = true
+        view.heightAnchor.constraint(equalToConstant: 250).isActive = true
         view.orientation = .vertical
         view.distribution = .fill
         view.alignment = .centerY
@@ -305,7 +307,7 @@ class ApplicationSettings: NSStackView {
         let statsName: NSTextField = TextView(frame: NSRect(x: 0, y: 0, width: view.frame.width, height: 22))
         statsName.alignment = .center
         statsName.font = NSFont.systemFont(ofSize: 20, weight: .regular)
-        statsName.stringValue = "Stats"
+        statsName.stringValue = "AllStatus"
         statsName.isSelectable = true
         
         let versionNumber = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as! String
@@ -329,11 +331,18 @@ class ApplicationSettings: NSStackView {
         container.addRow(with: [statsVersion])
         container.addRow(with: [updateButton])
         
+        let notice: NSTextField = NSTextField(wrappingLabelWithString: Fork.notice)
+        notice.alignment = .center
+        notice.font = NSFont.systemFont(ofSize: 11, weight: .regular)
+        notice.textColor = .secondaryLabelColor
+        notice.preferredMaxLayoutWidth = 380
+        
         container.row(at: 1).height = 22
         container.row(at: 2).height = 20
         container.row(at: 3).height = 30
         
         view.addArrangedSubview(container)
+        view.addArrangedSubview(notice)
         
         return view
     }
@@ -454,7 +463,7 @@ class ApplicationSettings: NSStackView {
     
     @objc private func exportSettings() {
         let panel = NSSavePanel()
-        panel.nameFieldStringValue = "Stats.plist"
+        panel.nameFieldStringValue = "AllStatus.plist"
         panel.showsTagField = false
         panel.level = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.modalPanelWindow)))
         panel.begin { (result) in

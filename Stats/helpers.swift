@@ -193,7 +193,7 @@ extension AppDelegate {
                     updater.download(url, completion: { path in
                         updater.install(path: path) { error in
                             if let error {
-                                showAlert("Error update Stats", error, .critical)
+                                showAlert("Error update AllStatus", error, .critical)
                             }
                         }
                     })
@@ -232,6 +232,7 @@ extension AppDelegate {
     }
     
     public func checkIfShouldShowSupportWindow() {
+        guard Fork.supportPromptAvailable else { return }
         if !Store.shared.exist(key: "setupProcess") && !Store.shared.exist(key: "runAtLoginInitialized") {
             return
         }
@@ -270,6 +271,7 @@ extension AppDelegate {
     }
     
     public func tryToShowSupportWindow(interaction: Bool = false) {
+        guard Fork.supportPromptAvailable else { return }
         guard Store.shared.bool(key: "support_pending", defaultValue: false) else { return }
         
         if SystemStats.shared.auth.hasCredentials() {

@@ -663,36 +663,47 @@ internal class UsageReader: Reader<Network_Usage>, CWEventDelegate, CLLocationMa
     private func getPublicIP() {
         guard self.publicIPState else { return }
         
-        struct Addr_s: Decodable {
-            let ipv4: String?
-            let ipv6: String?
-            let country: String?
+        DispatchQueue.global(qos: .userInitiated).async {
+            guard let addr = self.lookupPublicIP("-4") else { return }
+            if self.isIPv4(addr.ip) {
+                self.usage.raddr.v4 = addr.ip
+            }
+            if let country = addr.country {
+                self.usage.raddr.countryCode = country
+            }
         }
+        DispatchQueue.global(qos: .userInitiated).async {
+            guard let addr = self.lookupPublicIP("-6") else { return }
+            if !self.isIPv4(addr.ip) {
+                self.usage.raddr.v6 = addr.ip
+            }
+            if let country = addr.country {
+                self.usage.raddr.countryCode = country
+            }
+        }
+    }
+    
+    // The service answers with "key=value" lines; "ip" and "loc" (country code) are the ones used here.
+    private func lookupPublicIP(_ family: String) -> (ip: String, country: String?)? {
+        let host = Store.shared.string(key: "Network_publicIPHost", defaultValue: "https://one.one.one.one/cdn-cgi/trace")
+        guard URL(string: host)?.scheme == "https" else { return nil }
+        let timeout = min(max(Store.shared.int(key: "Network_publicIPTimeout", defaultValue: 10), 1), 60)
+        guard let response = process(
+            path: "/usr/bin/curl",
+            arguments: ["-s", family, "--max-time", "\(timeout)", "--", host],
+            timeout: TimeInterval(timeout + 2)
+        ) else { return nil }
         
-        DispatchQueue.global(qos: .userInitiated).async {
-            let response = syncShell("curl -s -4 https://ip.mac-stats.com")
-            if !response.isEmpty, let data = response.data(using: .utf8),
-               let addr = try? JSONDecoder().decode(Addr_s.self, from: data) {
-                if let ip = addr.ipv4, self.isIPv4(ip) {
-                    self.usage.raddr.v4 = ip
-                }
-                if let countryCode = addr.country {
-                    self.usage.raddr.countryCode = countryCode
-                }
+        var fields: [String: String] = [:]
+        for line in response.split(whereSeparator: \.isNewline) {
+            let pair = line.split(separator: "=", maxSplits: 1)
+            if pair.count == 2 {
+                fields[String(pair[0])] = String(pair[1])
             }
         }
-        DispatchQueue.global(qos: .userInitiated).async {
-            let response = syncShell("curl -s -6 https://ip.mac-stats.com")
-            if !response.isEmpty, let data = response.data(using: .utf8),
-               let addr = try? JSONDecoder().decode(Addr_s.self, from: data) {
-                if let ip = addr.ipv6, !self.isIPv4(ip) {
-                    self.usage.raddr.v6 = ip
-                }
-                if let countryCode = addr.country {
-                    self.usage.raddr.countryCode = countryCode
-                }
-            }
-        }
+        guard let ip = fields["ip"], !ip.isEmpty else { return nil }
+        let country = fields["loc"].flatMap { $0.count == 2 && $0 != "XX" ? $0 : nil }
+        return (ip, country)
     }
     
     private func getBytesInfo() -> Bandwidth? {

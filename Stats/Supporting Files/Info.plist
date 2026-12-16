@@ -15,7 +15,7 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>$(MARKETING_VERSION)</string>
+	<string>$(MARKETING_VERSION)$(ALLSTATUS_REVISION)</string>
 	<key>CFBundleVersion</key>
 	<string>861</string>
 	<key>Description</key>
@@ -40,7 +40,7 @@
 	<key>NSCalendarsUsageDescription</key>
 	<string>This permission allows displaying the events of the selected calendars in the Clock module.</string>
 	<key>NSHumanReadableCopyright</key>
-	<string>Copyright © 2020 Serhiy Mytrovtsiy. All rights reserved.</string>
+	<string>Copyright © 2020 Serhiy Mytrovtsiy. AllStatus changes © 2026 tekgnosis-net.</string>
 	<key>NSLocationUsageDescription</key>
 	<string>This permission allows displaying the connected Wi-Fi network name and BSSID.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
@@ -51,10 +51,10 @@
 	<string>alert</string>
 	<key>SMPrivilegedExecutables</key>
 	<dict>
-		<key>eu.exelban.Stats.SMC.Helper</key>
-		<string>anchor apple generic and identifier "eu.exelban.Stats.SMC.Helper" and (certificate leaf[field.1.2.840.113635.100.6.1.9] /* exists */ or certificate 1[field.1.2.840.113635.100.6.2.6] /* exists */ and certificate leaf[field.1.2.840.113635.100.6.1.13] /* exists */ and certificate leaf[subject.OU] = RP2S87B72W)</string>
+		<key>net.tekgnosis.allstatus.SMC.Helper</key>
+		<string>anchor apple generic and identifier "net.tekgnosis.allstatus.SMC.Helper" and (certificate leaf[field.1.2.840.113635.100.6.1.9] /* exists */ or certificate 1[field.1.2.840.113635.100.6.2.6] /* exists */ and certificate leaf[field.1.2.840.113635.100.6.1.13] /* exists */ and certificate leaf[subject.OU] = 9TWPX5R6Q9)</string>
 	</dict>
 	<key>TeamId</key>
-	<string>RP2S87B72W</string>
+	<string>9TWPX5R6Q9</string>
 </dict>
 </plist>

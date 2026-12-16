@@ -1,5 +1,9 @@
-APP = Stats
-BUNDLE_ID = eu.exelban.$(APP)
+# The Xcode scheme keeps the upstream name; APP is what gets built and shipped.
+SCHEME = Stats
+APP = AllStatus
+BUNDLE_ID = net.tekgnosis.allstatus
+# notarytool keychain profile, see README "Releasing"
+NOTARY_PROFILE ?= AC_PASSWORD
 
 BUILD_PATH = $(PWD)/build
 APP_PATH = "$(BUILD_PATH)/$(APP).app"
@@ -9,16 +13,16 @@ WIDGET_PATH = "$(BUILD_PATH)/$(APP).app/Contents/PlugIns/WidgetsExtension.appex"
 .SILENT: archive notarize sign verify prepare-dmg prepare-dSYM clean next-version check history disk smc leveldb
 .PHONY: build archive notarize sign verify prepare-dmg prepare-dSYM clean next-version check history open smc leveldb test-smc
 
-build: test-smc clean next-version archive notarize sign verify prepare-dmg prepare-dSYM open
+build: test-smc clean archive notarize sign verify prepare-dmg prepare-dSYM open
 
 # --- MAIN WORLFLOW FUNCTIONS --- #
 
 archive: test-smc clean
-	osascript -e 'display notification "Exporting application archive..." with title "Build the Stats"'
+	osascript -e 'display notification "Exporting application archive..." with title "Build AllStatus"'
 	echo "Exporting application archive..."
 
 	xcodebuild \
-  		-scheme $(APP) \
+  		-scheme $(SCHEME) \
   		-destination 'platform=OS X,arch=x86_64' \
   		-configuration Release archive \
   		-archivePath $(BUILD_PATH)/$(APP).xcarchive
@@ -35,22 +39,22 @@ archive: test-smc clean
 	echo "Project archived successfully"
 
 notarize:
-	osascript -e 'display notification "Submitting app for notarization..." with title "Build the Stats"'
+	osascript -e 'display notification "Submitting app for notarization..." with title "Build AllStatus"'
 	echo "Submitting app for notarization..."
 
-	xcrun notarytool submit --keychain-profile "AC_PASSWORD" --wait $(ZIP_PATH)
+	xcrun notarytool submit --keychain-profile "$(NOTARY_PROFILE)" --wait $(ZIP_PATH)
 
-	echo "Stats successfully notarized"
+	echo "AllStatus successfully notarized"
 
 sign:
-	osascript -e 'display notification "Stampling the Stats..." with title "Build the Stats"'
+	osascript -e 'display notification "Stapling AllStatus..." with title "Build AllStatus"'
 	echo "Going to staple an application..."
 
 	xcrun stapler staple $(APP_PATH)
 	spctl -a -t exec -vvv $(APP_PATH)
 
-	osascript -e 'display notification "Stats successfully stapled" with title "Build the Stats"'
-	echo "Stats successfully stapled"
+	osascript -e 'display notification "AllStatus successfully stapled" with title "Build AllStatus"'
+	echo "AllStatus successfully stapled"
 
 verify:
 	echo "Verifying widget extension..."
@@ -60,7 +64,7 @@ verify:
 		exit 1; \
 	fi
 
-	marketingVersion=$$(/usr/libexec/PlistBuddy -c "print :objects:9A141107229E721200D29793:buildSettings:MARKETING_VERSION" "$(PWD)/Stats.xcodeproj/project.pbxproj") ;\
+	marketingVersion=$$(/usr/libexec/PlistBuddy -c "print :objects:9A141107229E721200D29793:buildSettings:MARKETING_VERSION" "$(PWD)/Stats.xcodeproj/project.pbxproj")$$(/usr/libexec/PlistBuddy -c "print :objects:9A141104229E721200D29793:buildSettings:ALLSTATUS_REVISION" "$(PWD)/Stats.xcodeproj/project.pbxproj") ;\
 	appShort=$$(/usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" "$(BUILD_PATH)/$(APP).app/Contents/Info.plist") ;\
 	appBuild=$$(/usr/libexec/PlistBuddy -c "Print CFBundleVersion" "$(BUILD_PATH)/$(APP).app/Contents/Info.plist") ;\
 	widgetShort=$$(/usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" "$(BUILD_PATH)/$(APP).app/Contents/PlugIns/WidgetsExtension.appex/Contents/Info.plist") ;\
@@ -69,7 +73,7 @@ verify:
 	echo "App:    $$appShort ($$appBuild)" ;\
 	echo "Widget: $$widgetShort ($$widgetBuild)" ;\
 	if [ "$$appShort" != "$$marketingVersion" ]; then \
-		echo "ERROR: built app version ($$appShort) does not match the declared MARKETING_VERSION ($$marketingVersion)." ;\
+		echo "ERROR: built app version ($$appShort) does not match the declared MARKETING_VERSION + ALLSTATUS_REVISION ($$marketingVersion)." ;\
 		exit 1; \
 	fi ;\
 	if [ "$$appShort" != "$$widgetShort" ] || [ "$$appBuild" != "$$widgetBuild" ]; then \
@@ -93,8 +97,8 @@ prepare-dmg:
 	    --window-pos 200 120 \
 	    --window-size 500 320 \
 	    --icon-size 80 \
-	    --icon "Stats.app" 125 175 \
-	    --hide-extension "Stats.app" \
+	    --icon "$(APP).app" 125 175 \
+	    --hide-extension "$(APP).app" \
 	    --app-drop-link 375 175 \
 	    --no-internet-enable \
 	    $(PWD)/$(APP).dmg \
@@ -104,7 +108,7 @@ prepare-dmg:
 
 prepare-dSYM:
 	echo "Zipping dSYMs..."
-	cd $(BUILD_PATH)/Stats.xcarchive/dSYMs && zip -r $(PWD)/dSYMs.zip .
+	cd $(BUILD_PATH)/$(APP).xcarchive/dSYMs && zip -r $(PWD)/dSYMs.zip .
 	echo "Created zip with dSYMs"
 
 # --- HELPERS --- #
@@ -115,7 +119,7 @@ test-smc:
 clean:
 	rm -rf $(BUILD_PATH)
 	if [ -a $(PWD)/dSYMs.zip ]; then rm $(PWD)/dSYMs.zip; fi;
-	if [ -a $(PWD)/Stats.dmg ]; then rm $(PWD)/Stats.dmg; fi;
+	if [ -a $(PWD)/$(APP).dmg ]; then rm $(PWD)/$(APP).dmg; fi;
 
 next-version:
 	versionNumber=$$(/usr/libexec/PlistBuddy -c "Print CFBundleVersion" "$(PWD)/Stats/Supporting Files/Info.plist") ;\
@@ -125,13 +129,13 @@ next-version:
 	/usr/libexec/PlistBuddy -c "Set :CFBundleVersion $$versionNumber" "$(PWD)/Stats/Supporting Files/Info.plist" ;\
 
 check:
-	xcrun notarytool log 2d0045cc-8f0d-4f4c-ba6f-728895fd064a --keychain-profile "AC_PASSWORD"
+	xcrun notarytool log 2d0045cc-8f0d-4f4c-ba6f-728895fd064a --keychain-profile "$(NOTARY_PROFILE)"
 
 history:
-	xcrun notarytool history --keychain-profile "AC_PASSWORD"
+	xcrun notarytool history --keychain-profile "$(NOTARY_PROFILE)"
 
 open:
-	osascript -e 'display notification "Stats signed and ready for distribution" with title "Build the Stats"'
+	osascript -e 'display notification "AllStatus signed and ready for distribution" with title "Build AllStatus"'
 	echo "Opening working folder..."
 	open $(PWD)
 

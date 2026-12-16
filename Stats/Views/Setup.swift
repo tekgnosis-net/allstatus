@@ -615,8 +615,8 @@ private class SetupView_end: NSStackView {
         let message: NSTextField = TextView(frame: NSRect(x: 0, y: 0, width: container.frame.width, height: 16))
         message.alignment = .center
         message.font = NSFont.systemFont(ofSize: 13, weight: .regular)
-        message.stringValue = localizedString("finish_setup_message")
-        message.toolTip = localizedString("finish_setup_message")
+        message.stringValue = "\(Fork.notice.replacingOccurrences(of: ". ", with: ".\n"))\n\n\(Fork.supportTitle):"
+        message.toolTip = Fork.notice
         message.isSelectable = false
         
         let support: NSStackView = NSStackView(frame: NSRect(x: 0, y: 0, width: 160, height: 50))
@@ -624,9 +624,6 @@ private class SetupView_end: NSStackView {
         support.spacing = 12
         support.orientation = .horizontal
         
-        let systemStats = SupportButtonView(name: "System Stats", image: "Stats", action: {
-            NSWorkspace.shared.open(URL(string: "https://www.system-stats.com")!)
-        })
         let github = SupportButtonView(name: "GitHub Sponsors", image: "github", action: {
             NSWorkspace.shared.open(URL(string: "https://github.com/sponsors/exelban")!)
         })
@@ -640,7 +637,6 @@ private class SetupView_end: NSStackView {
             NSWorkspace.shared.open(URL(string: "https://patreon.com/exelban")!)
         })
         
-        support.addArrangedSubview(systemStats)
         support.addArrangedSubview(github)
         support.addArrangedSubview(paypal)
         support.addArrangedSubview(koFi)

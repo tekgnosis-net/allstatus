@@ -1,8 +1,8 @@
 {
   "fill": {
     "linear-gradient": [
-      "srgb:0.19608,0.19608,0.19608,1.00000",
-      "srgb:0.12549,0.12549,0.12549,1.00000"
+      "srgb:0.11765,0.16078,0.23137,1.00000",
+      "srgb:0.05882,0.09020,0.16471,1.00000"
     ]
   },
   "groups": [
@@ -11,13 +11,13 @@
       "blur-material": null,
       "hidden": false,
       "lighting": "individual",
-      "name": "Wave",
+      "name": "Gauges",
       "layers": [
         {
           "glass": true,
           "hidden": false,
-          "image-name": "wave-red.svg",
-          "name": "wave-red",
+          "image-name": "day.svg",
+          "name": "day",
           "position": {
             "scale": 1,
             "translation-in-points": [
@@ -29,8 +29,21 @@
         {
           "glass": true,
           "hidden": false,
-          "image-name": "wave-blue.svg",
-          "name": "wave-blue",
+          "image-name": "ring-outer.svg",
+          "name": "ring-outer",
+          "position": {
+            "scale": 1,
+            "translation-in-points": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "glass": true,
+          "hidden": false,
+          "image-name": "ring-inner.svg",
+          "name": "ring-inner",
           "position": {
             "scale": 1,
             "translation-in-points": [
@@ -62,13 +75,13 @@
       "blur-material": null,
       "hidden": false,
       "lighting": "individual",
-      "name": "Grid",
+      "name": "Track",
       "layers": [
         {
           "glass": false,
           "hidden": false,
-          "image-name": "grid.svg",
-          "name": "grid",
+          "image-name": "track.svg",
+          "name": "track",
           "position": {
             "scale": 1,
             "translation-in-points": [

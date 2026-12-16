@@ -20,9 +20,8 @@ import Sensors
 import GPU
 import Bluetooth
 import Clock
-import Remote
 
-let updater = Updater(github: "exelban/stats", url: "https://api.mac-stats.com/release/latest")
+let updater = Updater(github: "tekgnosis-net/allstatus", url: "https://api.github.com/repos/tekgnosis-net/allstatus/releases/latest")
 var modules: [Module] = [
     CPU(),
     GPU(),
@@ -32,8 +31,7 @@ var modules: [Module] = [
     Network(),
     Battery(),
     Bluetooth(),
-    Clock(),
-    Remote()
+    Clock()
 ]
 
 @main
@@ -47,9 +45,9 @@ class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDele
     internal var combinedView: CombinedView = CombinedView()
     internal var modulesMounted: Bool = false
     
-    internal let updateActivity = NSBackgroundActivityScheduler(identifier: "eu.exelban.Stats.updateCheck")
-    internal let supportActivity = NSBackgroundActivityScheduler(identifier: "eu.exelban.Stats.support")
-    internal let supportRetryActivity = NSBackgroundActivityScheduler(identifier: "eu.exelban.Stats.supportRetry")
+    internal let updateActivity = NSBackgroundActivityScheduler(identifier: "net.tekgnosis.allstatus.updateCheck")
+    internal let supportActivity = NSBackgroundActivityScheduler(identifier: "net.tekgnosis.allstatus.support")
+    internal let supportRetryActivity = NSBackgroundActivityScheduler(identifier: "net.tekgnosis.allstatus.supportRetry")
     
     internal var clickInNotification: Bool = false
     
@@ -98,7 +96,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDele
             return event
         }
         
-        info("Stats started in \((startingPoint.timeIntervalSinceNow * -1).rounded(toPlaces: 4)) seconds")
+        info("AllStatus started in \((startingPoint.timeIntervalSinceNow * -1).rounded(toPlaces: 4)) seconds")
         self.startTS = Date()
     }
     
@@ -221,7 +219,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDele
                 updater.download(url, completion: { path in
                     updater.install(path: path) { error in
                         if let error {
-                            showAlert("Error update Stats", error, .critical)
+                            showAlert("Error update AllStatus", error, .critical)
                         }
                     }
                 })

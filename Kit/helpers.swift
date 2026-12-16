@@ -780,8 +780,23 @@ public class ColorView: NSView {
     }
 }
 
+/// What differs from upstream Stats at run time, kept in one place so upstream merges stay small.
+public enum Fork {
+    /// Remote (System Stats) is run by the author of Stats for Stats users, so AllStatus does not offer it.
+    public static let remoteAvailable: Bool = false
+    /// The recurring donation window speaks for Stats, not for AllStatus.
+    public static let supportPromptAvailable: Bool = false
+    /// Not localized: localizedString() would replace the upstream name in it.
+    public static let notice: String = "AllStatus is an independent fork of Stats by Serhiy Mytrovtsiy. It is not affiliated with or endorsed by Stats."
+    public static let supportTitle: String = "Support the author of the original Stats app"
+}
+
 public func localizedString(_ key: String, _ params: String..., comment: String = "") -> String {
     var string = NSLocalizedString(key, comment: comment)
+    if string.contains("Stats") {
+        // Translations keep the upstream app name so they merge cleanly; "System Stats" is a separate service.
+        string = string.replacingOccurrences(of: #"(?<!System )\bStats\b"#, with: "AllStatus", options: .regularExpression)
+    }
     if !params.isEmpty {
         for (index, param) in params.enumerated() {
             string = string.replacingOccurrences(of: "%\(index)", with: param)
@@ -979,8 +994,8 @@ public enum SMCHelperInstallState {
 public class SMCHelper {
     public static let shared = SMCHelper()
     
-    private let id: String = "eu.exelban.Stats.SMC.Helper"
-    private let plistName: String = "eu.exelban.Stats.SMC.Helper.plist"
+    private let id: String = "net.tekgnosis.allstatus.SMC.Helper"
+    private let plistName: String = "net.tekgnosis.allstatus.SMC.Helper.plist"
     
     public var isInstalled: Bool {
         if #available(macOS 13, *) {
@@ -1045,7 +1060,7 @@ public class SMCHelper {
             }
         }
         
-        let helperURL = Bundle.main.bundleURL.appendingPathComponent("Contents/Library/LaunchServices/eu.exelban.Stats.SMC.Helper")
+        let helperURL = Bundle.main.bundleURL.appendingPathComponent("Contents/Library/LaunchServices/net.tekgnosis.allstatus.SMC.Helper")
         guard let helperBundleInfo = CFBundleCopyInfoDictionaryForURL(helperURL as CFURL) as? [String: Any],
               let helperVersion = helperBundleInfo["CFBundleShortVersionString"] as? String else {
             print("SMC helper update check skipped: cannot read bundled helper version at \(helperURL.path)")
@@ -1171,7 +1186,7 @@ public class SMCHelper {
         }
         
         var error: Unmanaged<CFError>?
-        if SMJobBless(kSMDomainSystemLaunchd, "eu.exelban.Stats.SMC.Helper" as CFString, authRef, &error) == false {
+        if SMJobBless(kSMDomainSystemLaunchd, "net.tekgnosis.allstatus.SMC.Helper" as CFString, authRef, &error) == false {
             let blessError = error!.takeRetainedValue() as Error
             print("Error while installing the Helper: \(blessError.localizedDescription)")
             completion(.failed)
@@ -1187,7 +1202,7 @@ public class SMCHelper {
             return self.connection
         }
         
-        let connection = NSXPCConnection(machServiceName: "eu.exelban.Stats.SMC.Helper", options: .privileged)
+        let connection = NSXPCConnection(machServiceName: "net.tekgnosis.allstatus.SMC.Helper", options: .privileged)
         connection.exportedObject = self
         connection.remoteObjectInterface = NSXPCInterface(with: HelperProtocol.self)
         connection.invalidationHandler = { [weak self] in

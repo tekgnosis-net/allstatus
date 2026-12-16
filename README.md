@@ -1,46 +1,42 @@
-# Stats
+# AllStatus
 
-<a href="https://github.com/exelban/stats/releases"><p align="center"><img src="https://cdn.mac-stats.com/assets/icon.png" width="120"></p></a>
+<p align="center"><img src="docs/icon.svg" width="120" alt="AllStatus icon"></p>
 
-[![Stats](https://cdn.mac-stats.com/assets/images/menus.png)](https://github.com/exelban/stats/releases)
-[![Stats](https://cdn.mac-stats.com/assets/images/popups.png)](https://github.com/exelban/stats/releases)
+macOS system monitor in your menu bar, with your calendar events in the clock.
 
-macOS system monitor in your menu bar
+**AllStatus is an independent fork of [Stats](https://github.com/exelban/stats) by [Serhiy Mytrovtsiy](https://github.com/exelban).** It is not affiliated with or endorsed by Stats. Almost all of the code is Serhiy's work; if you find the app useful, please consider [supporting the original author](https://github.com/sponsors/exelban). Please report AllStatus problems [here](https://github.com/tekgnosis-net/allstatus/issues), not to the Stats project.
+
+<p align="center">
+<img src="docs/images/clock-popup.jpeg" height="420" alt="Clock popup with calendar events">
+<img src="docs/images/clock-settings.jpeg" height="420" alt="Calendar settings">
+</p>
+
+## How it differs from Stats
+- The Clock popup shows the events of the selected day, from the calendars you choose (off by default).
+- Updates come from the [AllStatus releases](https://github.com/tekgnosis-net/allstatus/releases).
+- Remote (System Stats) is not available, because it runs on the Stats author's service.
+- The public IP address is looked up through Cloudflare instead of the Stats server.
+- There is no recurring donation window.
+
+AllStatus has its own settings, data folder and fan helper, so it can be installed next to Stats.
 
 ## Installation
-### Manual
-You can download the latest version [here](https://github.com/exelban/stats/releases/latest/download/Stats.dmg).
-This will download a file called `Stats.dmg`. Open it and move the app to the application folder.
+Download `AllStatus.dmg` from the [latest release](https://github.com/tekgnosis-net/allstatus/releases/latest), open it and move the app to the Applications folder.
 
-### Homebrew
-To install it using Homebrew, open the Terminal app and type:
-```bash
-brew install stats
-```
-
-### Headless (SSH)
-To install Stats remotely over SSH and set it up as a remote monitoring agent, run:
-```bash
-curl -fsSL https://cdn.mac-stats.com/install.sh | bash
-```
-The script installs the app, enables the Remote module and prints a URL with an authorization code - open it on any device and sign in to your System Stats account to authorize the machine. After that Stats starts streaming metrics to your account and is registered to launch automatically at login and restart if it stops.
-The Mac needs an active user session (a locked screen is fine) to run the app; on a fully headless machine Stats will start at the next login.
+### Moving from Stats
+In Stats, open **Settings** and use **Export settings**. In AllStatus, open **Settings** and use **Import settings**. macOS treats AllStatus as a new app, so it asks again for permissions such as Calendar and Location.
 
 ### Uninstall
-Run the uninstall script bundled with the app (requires administrator privileges to remove the SMC helper):
+Run the uninstall script bundled with the app (requires administrator privileges to remove the SMC helper). It does not touch Stats.
 ```bash
-sh /Applications/Stats.app/Contents/Resources/Scripts/uninstall.sh
+sh /Applications/AllStatus.app/Contents/Resources/Scripts/uninstall.sh
 ```
 
-### Legacy version
-Legacy version for older systems could be found [here](https://mac-stats.com/downloads).
-
 ## Requirements
-Stats is supported on macOS 12 (Monterey) and newer.
-Beta versions of macOS are not supported - only stable releases.
+AllStatus is supported on macOS 12 (Monterey) and newer.
 
 ## Features
-Stats is an application that allows you to monitor your macOS system.
+AllStatus is an application that allows you to monitor your macOS system.
 
  - CPU utilization
  - GPU utilization
@@ -52,11 +48,12 @@ Stats is an application that allows you to monitor your macOS system.
  - Sensors information (Temperature/Voltage/Power)
  - Bluetooth devices
  - Multiple time zone clock
+ - Calendar events in the Clock popup
 
 ## FAQs
 
 ### How do you change the order of the menu bar icons?
-macOS decides the order of the menu bar items not `Stats` - it may change after the first reboot after installing Stats.
+macOS decides the order of the menu bar items not `AllStatus` - it may change after the first reboot after installing AllStatus.
 
 To change the order of any menu bar icon - macOS Mojave (version 10.14) and up.
 
@@ -64,64 +61,92 @@ To change the order of any menu bar icon - macOS Mojave (version 10.14) and up.
 2. Drag the icon to the desired position on the menu bar.
 3. Release ⌘ (command key)
 
-### Stats icons do not appear in the menu bar
-macOS 26 introduced a new privacy control under System Settings → Menu Bar. Apps must be explicitly allowed there to display menu bar items. If Stats is running with at least one module active and one widget enabled, but none of its icons show up in the menu bar, this is almost certainly the cause. More details you can find [here](https://github.com/exelban/stats/issues/3120).
+### AllStatus icons do not appear in the menu bar
+macOS 26 introduced a new privacy control under System Settings → Menu Bar. Apps must be explicitly allowed there to display menu bar items. If AllStatus is running with at least one module active and one widget enabled, but none of its icons show up in the menu bar, this is almost certainly the cause. More details you can find [here](https://github.com/exelban/stats/issues/3120).
 
-**Solution:** open **System Settings → Menu Bar** and toggle **Stats** ON.
+**Solution:** open **System Settings → Menu Bar** and toggle **AllStatus** ON.
 
 ### Desktop widgets not showing the data
-Due to a problem with high data load in the system process (`chronod`) responsible for communication between the app and widgets, communication is disabled by default on the Stats side. To enable it, the `macOS widgets` option must be enabled in the Stats settings. More details you can find [here](https://github.com/exelban/stats/issues/2733).
+Due to a problem with high data load in the system process (`chronod`) responsible for communication between the app and widgets, communication is disabled by default on the AllStatus side. To enable it, the `macOS widgets` option must be enabled in the AllStatus settings. More details you can find [here](https://github.com/exelban/stats/issues/2733).
 
-**Solution:** open **Stats Settings** and toggle **macOS widgets** ON.
+**Solution:** open **AllStatus Settings** and toggle **macOS widgets** ON.
 
 ### Wi-Fi network name shows Unknown
-macOS requires Location Services permission to read the Wi-Fi network name. If access for Stats is disabled, the network name may show as `Unknown` without a permission popup.
+macOS requires Location Services permission to read the Wi-Fi network name. If access for AllStatus is disabled, the network name may show as `Unknown` without a permission popup.
 
-**Solution:** open **System Settings → Privacy & Security → Location Services**, make sure Location Services is enabled, and toggle **Stats** ON. Then quit and reopen Stats.
+**Solution:** open **System Settings → Privacy & Security → Location Services**, make sure Location Services is enabled, and toggle **AllStatus** ON. Then quit and reopen AllStatus.
 
 ### Calendar events are not shown in the Clock module
-The Clock module can show the events of your calendars under the month view. It is disabled by default: open the **Clock** module settings, enable **Show events** and select the calendars to display. macOS requires the Calendars permission for this. If access for Stats is disabled, the popup shows `Calendar access is not granted`.
+The Clock module can show the events of your calendars under the month view. It is disabled by default: open the **Clock** module settings, enable **Show events** and select the calendars to display. macOS requires the Calendars permission for this. If access for AllStatus is disabled, the popup shows `Calendar access is not granted`.
 
-**Solution:** open **System Settings → Privacy & Security → Calendars** and allow **Full Access** for **Stats**. Then quit and reopen Stats.
+**Solution:** open **System Settings → Privacy & Security → Calendars** and allow **Full Access** for **AllStatus**. Then quit and reopen AllStatus.
 
-### How to reduce energy impact or CPU usage of Stats?
-Stats tries to be efficient as it's possible. But reading some data periodically is not a cheap task. Each module has its own "price". So, if you want to reduce energy impact from the Stats you need to disable some Stats modules. The most inefficient modules are Sensors and Bluetooth. Disabling these modules could reduce CPU usage and power efficiency by up to 50% in some cases.
+### How to reduce energy impact or CPU usage of AllStatus?
+AllStatus tries to be efficient as it's possible. But reading some data periodically is not a cheap task. Each module has its own "price". So, if you want to reduce energy impact from the AllStatus you need to disable some AllStatus modules. The most inefficient modules are Sensors and Bluetooth. Disabling these modules could reduce CPU usage and power efficiency by up to 50% in some cases.
 
 ### Fan control
-Fan control is in legacy mode. It does not receive any updates or fixes. It's not dropped from the app just because in the old Macs it works pretty acceptable. I'm open to accepting fixed or improvements (via PR) for this feature in case someone would like to help with that. But have no option and time to provide support for this feature.
+Fan control is in legacy mode, as it is in Stats. It works acceptably on older Macs and receives no fixes beyond what comes from upstream.
 
 ### Sensors show incorrect CPU/GPU core count
 CPU/GPU sensors are simply thermal zones (sensors) on the CPU/GPU. They have no relation to the number of cores or specific cores.
-For example, a CPU is typically divided into two clusters: efficiency and performance. Each cluster contains multiple temperature sensors, and Stats simply displays these sensors. However, "CPU Efficient Core 1" does not represent the temperature of a single efficient core—it only indicates one of the temperature sensors within the efficiency core cluster.
-Additionally, with each new SoC, Apple changes the sensor keys. As a result, it takes time to determine which SMC values correspond to the appropriate sensors. If anyone knows how to accurately match the sensors for Apple Silicon, please contact me.
+For example, a CPU is typically divided into two clusters: efficiency and performance. Each cluster contains multiple temperature sensors, and AllStatus simply displays these sensors. However, "CPU Efficient Core 1" does not represent the temperature of a single efficient core—it only indicates one of the temperature sensors within the efficiency core cluster.
+Additionally, with each new SoC, Apple changes the sensor keys. As a result, it takes time to determine which SMC values correspond to the appropriate sensors. 
 
 ### App crash – what to do?
-First, ensure that you are using the latest version of Stats. There is a high chance that a fix preventing the crash has already been released. If you are already running the latest version, search both [open and closed issues](https://github.com/exelban/stats/issues?q=is%3Aissue). If the crash has already been reported, add new diagnostic information to the existing issue when comments are open instead of opening a duplicate. Otherwise, use the [bug report form](https://github.com/exelban/stats/issues/new?template=bug_report.yml) and include your Mac model, chip, macOS version and build, Stats version, steps to reproduce, and the complete crash report from Console.
-
-### Why my issue was closed without any response?
-Most probably because it's a duplicated issue and there is an answer to the question, report, or proposition. Please use a search by closed issues to get an answer.
-So, if your issue was closed without any response, most probably it already has a response.
+First, make sure you are using the latest version. Then search the [AllStatus issues](https://github.com/tekgnosis-net/allstatus/issues?q=is%3Aissue), and if it is not there, open a [bug report](https://github.com/tekgnosis-net/allstatus/issues/new?template=bug_report.yml) with your Mac model, macOS version, AllStatus version, steps to reproduce and the crash report from Console.
 
 ### External API
-Stats does not collect any telemetry or analytics. The only external requests it makes are to the following APIs:
+AllStatus does not collect any telemetry or analytics. The external requests it makes by itself are:
 
-- https://api.mac-stats.com – For update checks
-- https://ip.mac-stats.com – For retrieving the public IPv4 and IPv6 addresses
-- https://api.github.com – Fallback for update checks
+- https://api.github.com – For update checks; updates are downloaded from GitHub
+- https://one.one.one.one – Cloudflare, for retrieving the public IPv4 and IPv6 addresses and country
 
 If you have concerns about these requests, you can block these servers with a network filtering app such as Little Snitch. This disables update checks and prevents the Network module from displaying your public IP address.
 
-### How to contribute to the project?
-If you want to develop a new feature, or you've found something that doesn't work, the first step is to open an issue so the feature or problem can be discussed. Pull requests should only be opened for existing issues and after discussion; otherwise, they may be closed automatically. There are a few cases where this can be skipped: language changes, and contributors who have already made significant contributions and whose implementations align well with the project.
+## Advanced settings
+These have no switch in the app. Set them in Terminal and restart AllStatus.
 
-## Open source, but not open contribution
-Stats is an open-source project: the full source code is available under the MIT license, and you are free to read it, learn from it, fork it, and build your own version of the app.
+| Key | Default | Meaning |
+| --- | --- | --- |
+| `Network_publicIPHost` | `https://one.one.one.one/cdn-cgi/trace` | Public IP service. Must be `https` and answer with `ip=` and `loc=` lines, as Cloudflare's `/cdn-cgi/trace` does. |
+| `Network_publicIPTimeout` | `10` | Seconds to wait for it (1–60). |
 
-However, it is not an open-contribution project. Stats is developed and maintained by a single person, and keeping the project stable and coherent takes priority over accepting every proposed change. Reviewing external code, testing it across different Macs and macOS versions, and maintaining it afterward often takes more time than writing it in the first place.
+```bash
+defaults write net.tekgnosis.allstatus Network_publicIPTimeout -int 5
+```
 
-For that reason, unsolicited pull requests are generally not accepted and may be closed without review. If you want to change or add something, please open an issue first so it can be discussed. The exceptions are translations and language fixes, which are always welcome, and contributions from people who have already made significant contributions to the project.
+## Development
+The user-visible identity (name, bundle IDs, data folder, helper, icon, update feed) is AllStatus. Internal names stay as they are in Stats (the `Stats/` folder, `Stats.xcodeproj`, the `Stats` scheme, Swift modules, queue labels), because that is what lets upstream releases merge without conflicts. Please keep it that way. Translations also keep the name "Stats"; `localizedString()` replaces it at run time.
 
-The best ways to support the project are reporting bugs, improving translations, and proposing ideas through issues.
+### Versions
+The version is the upstream version followed by two digits for the AllStatus revision: `3.1.400` is the first AllStatus release based on Stats 3.1.4, `3.1.401` the second. The revision is `ALLSTATUS_REVISION` in the project's build settings.
+
+### Merging a new Stats release
+```bash
+Kit/scripts/merge-upstream.sh            # latest Stats release, or name one: v3.1.5
+```
+The script merges the release, resets the revision to `00` and commits. It stops if there are conflicts, or if the new code brings in upstream identifiers or servers; fix those and run it again with `--continue`. It never pushes.
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `UPSTREAM_URL` | `https://github.com/exelban/stats.git` | Repository to merge from |
+| `ALLOW_LEAKS` | `0` | `1` commits even if upstream names or servers were found |
+
+### Releasing
+You need a Mac with Xcode and a Developer ID Application certificate. Store the notarization credentials once:
+```bash
+xcrun notarytool store-credentials AC_PASSWORD --apple-id <apple-id> --team-id <team-id>
+```
+Then, for each release:
+```bash
+Kit/scripts/merge-upstream.sh --bump     # only for a second release of the same Stats version
+make build                               # build, notarize, staple, verify, create AllStatus.dmg
+git push
+gh release create v3.1.400 AllStatus.dmg --title v3.1.400 --generate-notes
+```
+The tag must be `v` plus the app version, and the file must be called `AllStatus.dmg`; the updater relies on both. It only installs builds signed by the same team as the running app. `NOTARY_PROFILE` selects another keychain profile (default `AC_PASSWORD`).
+
+Releases can also be built by the `release` workflow. Add the secrets it lists and set the repository variable `RELEASE_IN_CI` to `true`.
 
 ## Supported languages
 - English
@@ -162,7 +187,7 @@ The best ways to support the project are reporting bugs, improving translations,
 - Bengali (thanks to [adnan29979](https://github.com/adnan29979))
 - Tamil (thanks to [sabapathy7](https://github.com/sabapathy7))
 
-You can help by adding a new language or improving the existing translation.
+Translations are shared with Stats. Please contribute them [there](https://github.com/exelban/stats), so both projects benefit.
 
 ## License
-[MIT License](https://github.com/exelban/stats/blob/master/LICENSE)
+[MIT License](LICENSE). Copyright (c) 2019 Serhiy Mytrovtsiy; AllStatus changes copyright (c) 2026 tekgnosis-net.

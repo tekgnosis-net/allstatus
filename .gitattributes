@@ -1,0 +1,4 @@
+# These files describe AllStatus, so merges from upstream Stats keep our version.
+# Needs the "ours" driver, which Kit/scripts/merge-upstream.sh turns on.
+README.md merge=ours
+.github/ISSUE_TEMPLATE/** merge=ours
