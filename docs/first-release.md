@@ -7,7 +7,7 @@ Progress list for the first signed build on a Mac and the first public release, 
 Steps marked **(owner)** need the owner: a password, a macOS prompt, a GitHub setting or a look at the screen.
 
 ## 1. Repository
-- [ ] **(owner)** On GitHub, under Settings → General, rename the repository to `allstatus`, make `main` the default branch and enable Issues. Never create another repository called `stats` in this account; that would break the redirects.
+- [x] **(owner)** On GitHub, under Settings → General, rename the repository to `allstatus`, make `main` the default branch and enable Issues. Never create another repository called `stats` in this account; that would break the redirects.
 - [ ] In this checkout: `git remote set-url origin https://github.com/tekgnosis-net/allstatus.git`, then `git fetch origin && git switch main && git pull`. Stop and ask if the working tree is not clean.
 
 ## 2. Build and install
