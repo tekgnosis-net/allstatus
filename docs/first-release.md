@@ -34,6 +34,9 @@ Steps marked **(owner)** need the owner: a password, a macOS prompt, a GitHub se
   xcrun notarytool store-credentials AC_PASSWORD --apple-id <apple-id> --team-id 9TWPX5R6Q9
   ```
 - [x] `make build`, then `spctl -a -t exec -vv build/AllStatus.app` must say `accepted` and `Notarized Developer ID`.
-- [ ] After the owner agrees, and with `main` pushed and its checks green, publish it as described under "Releasing" in the README.
+- [x] **(owner)** Build releases on GitHub instead of this Mac: add the five secrets listed under "Releasing" in the README.
+- [ ] Dry run of the `release` workflow: download its DMG and check the signature, ID, version and architectures.
+- [ ] Set the repository variable `RELEASE_IN_CI` to `true`.
+- [ ] After the owner agrees, and with the checks on `main` green, push the tag `v3.1.400` and wait for the `release` workflow to publish it.
 - [ ] Download `AllStatus.dmg` from the release page and check that it installs and opens.
 - [ ] In AllStatus, check for updates: it must report that it is up to date, without an error.

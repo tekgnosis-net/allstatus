@@ -11,6 +11,9 @@ on:
         type: boolean
         default: true
 
+permissions:
+  contents: write
+
 concurrency:
   group: release-${{ github.ref }}
   cancel-in-progress: true
@@ -20,19 +23,34 @@ jobs:
     # Tags only build here once the signing secrets exist and the repository variable RELEASE_IN_CI is "true".
     if: github.event_name == 'workflow_dispatch' || vars.RELEASE_IN_CI == 'true'
     runs-on: macos-latest
+    env:
+      # In a fork, gh can otherwise pick the upstream repository.
+      GH_REPO: ${{ github.repository }}
 
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0
+          persist-credentials: false
 
-      - name: Generate changelog
+      - name: Check version, tag and release notes
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
         run: |
-          python3 Kit/scripts/changelog.py > CHANGELOG.md
-          cat CHANGELOG.md
+          project=Stats.xcodeproj/project.pbxproj
+          version="$(/usr/libexec/PlistBuddy -c 'print :objects:9A141107229E721200D29793:buildSettings:MARKETING_VERSION' "$project")$(/usr/libexec/PlistBuddy -c 'print :objects:9A141104229E721200D29793:buildSettings:ALLSTATUS_REVISION' "$project")"
+          notes="docs/releases/v$version.md"
+          echo "version: $version, ref: $GITHUB_REF, dry run: ${DRY_RUN:-false}"
+          [ -s "$notes" ] || { echo "ERROR: release notes are missing at $notes"; exit 1; }
+          if [ "$DRY_RUN" != "true" ] && [ "$GITHUB_REF" != "refs/tags/v$version" ]; then
+            echo "ERROR: a release must run on the tag v$version, not on $GITHUB_REF"
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          echo "NOTES=$notes" >> "$GITHUB_ENV"
 
+      # Pinned to commits: these run while the signing key is available.
       - name: Import signing certificate
-        uses: Apple-Actions/import-codesign-certs@v7
+        uses: Apple-Actions/import-codesign-certs@288b8ec97b82c66b6f2a6baaf7acc8dfbcbe331c # v7.2.0
         with:
           p12-file-base64: ${{ secrets.DISTRIBUTION_CERTIFICATE }}
           p12-password: ${{ secrets.DISTRIBUTION_CERTIFICATE_PASSWORD }}
@@ -64,6 +82,7 @@ jobs:
           app=$(/usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" build/AllStatus.app/Contents/Info.plist)
           widget=$(/usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" "build/AllStatus.app/Contents/PlugIns/WidgetsExtension.appex/Contents/Info.plist")
           echo "app: $app, widget: $widget"
+          [ "$app" = "$VERSION" ] || { echo "ERROR: app version does not match the project version $VERSION"; exit 1; }
           [ "$app" = "$widget" ] || { echo "ERROR: widget version does not match app version"; exit 1; }
 
       - name: Verify gatekeeper
@@ -72,7 +91,9 @@ jobs:
 
       - name: DMG
         run: |
-          git clone --depth 1 https://github.com/create-dmg/create-dmg
+          git init -q create-dmg
+          git -C create-dmg fetch -q --depth 1 https://github.com/create-dmg/create-dmg a2b71d0fda6d0df2a86dc7f67082d4d73e84c59f # v1.3.0
+          git -C create-dmg checkout -q FETCH_HEAD
           ./create-dmg/create-dmg \
             --volname AllStatus \
             --background "./Stats/Supporting Files/background.png" \
@@ -104,5 +125,5 @@ jobs:
             gh release create "$GITHUB_REF_NAME" build/AllStatus.dmg \
               --verify-tag \
               --title "$GITHUB_REF_NAME" \
-              --notes-file CHANGELOG.md
+              --notes-file "$NOTES"
           fi

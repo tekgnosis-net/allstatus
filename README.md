@@ -135,20 +135,41 @@ After a push to `main`, the `smoke test` workflow builds the app, checks its nam
 | `ALLOW_LEAKS` | `0` | `1` commits even if upstream names or servers were found |
 
 ### Releasing
-You need a Mac with Xcode and a Developer ID Application certificate. Store the notarization credentials once:
+Releases are built by the `release` workflow on a GitHub Mac:
+1. For a second release of the same Stats version, run `Kit/scripts/merge-upstream.sh --bump`.
+2. Write the release notes in `docs/releases/v<version>.md`, commit and push to `main`. Wait until the checks are green.
+3. Optional: do a dry run. It builds and signs the app, but does not notarize or publish it. The DMG is attached to the run.
+   ```bash
+   gh workflow run release.yaml -R tekgnosis-net/allstatus --ref main -f dry_run=true
+   ```
+4. Push the tag. This builds, notarizes and publishes the release:
+   ```bash
+   git tag v3.1.400 && git push origin v3.1.400
+   ```
+
+The tag must be `v` plus the app version, and the file is called `AllStatus.dmg`; the updater relies on both. The workflow stops if the tag and the version differ or the notes are missing. The updater only installs builds signed by the same team as the running app. If GitHub has no free Mac, the job is dropped without publishing anything: rerun it.
+
+The workflow needs the repository variable `RELEASE_IN_CI` set to `true` and these secrets:
+
+| Secret | Value |
+| --- | --- |
+| `DISTRIBUTION_CERTIFICATE` | Developer ID Application certificate and private key, as a base64-encoded `.p12` file |
+| `DISTRIBUTION_CERTIFICATE_PASSWORD` | Password of the `.p12` file |
+| `APPLE_ID` | Apple ID used for notarization |
+| `APPLE_TEAM_ID` | Team ID of the certificate |
+| `APPLE_APP_SPECIFIC_PASSWORD` | App-specific password of that Apple ID |
+
+#### On your own Mac
+The fallback needs Xcode and the Developer ID Application certificate. Store the notarization credentials once:
 ```bash
 xcrun notarytool store-credentials AC_PASSWORD --apple-id <apple-id> --team-id <team-id>
 ```
-Then, for each release:
+While `RELEASE_IN_CI` is `true`, creating the tag also starts the workflow, so set it to `false` first. Then:
 ```bash
-Kit/scripts/merge-upstream.sh --bump     # only for a second release of the same Stats version
 make build                               # build, notarize, staple, verify, create AllStatus.dmg
-git push
-gh release create v3.1.400 AllStatus.dmg -R tekgnosis-net/allstatus --target main --title v3.1.400 --notes "What changed"
+gh release create v3.1.400 AllStatus.dmg -R tekgnosis-net/allstatus --target main --title v3.1.400 --notes-file docs/releases/v3.1.400.md
 ```
-The tag must be `v` plus the app version, and the file must be called `AllStatus.dmg`; the updater relies on both. It only installs builds signed by the same team as the running app. Keep `-R` and `--target`: in a fork, `gh` can otherwise pick the Stats repository. `NOTARY_PROFILE` selects another keychain profile (default `AC_PASSWORD`).
-
-Releases can also be built by the `release` workflow. Add the secrets it lists and set the repository variable `RELEASE_IN_CI` to `true`.
+Keep `-R` and `--target`: in a fork, `gh` can otherwise pick the Stats repository. `NOTARY_PROFILE` selects another keychain profile (default `AC_PASSWORD`).
 
 ## Supported languages
 - English

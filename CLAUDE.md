@@ -13,7 +13,7 @@ macOS menu bar system monitor (Swift, AppKit, macOS 12+). Independent fork of [S
 | Command | What it does |
 | --- | --- |
 | `make archive` | SMC tests, then builds, signs and exports `build/AllStatus.app`. Enough to run it on this Mac. |
-| `make build` | The same, then notarizes, staples, verifies and creates `AllStatus.dmg`. Needs the notary keychain profile. |
+| `make build` | The same, then notarizes, staples, verifies and creates `AllStatus.dmg`. Needs the notary keychain profile. Only the fallback for releases. |
 | `xcodebuild -scheme Stats -destination 'platform=macOS' -configuration Release build CODE_SIGNING_ALLOWED=NO` | Compile check without signing |
 | `swiftlint lint --strict` | Style check, as in CI |
 | `python3 Kit/scripts/i18n.py` | Translation check; `i18n.py fix` fills missing keys with English |
@@ -24,6 +24,7 @@ Both `make archive` and `make build` delete `build/` first. A push to `main` run
 ## Rules
 - Version: upstream's `MARKETING_VERSION` plus the two-digit `ALLSTATUS_REVISION` (3.1.4 + 00 = `3.1.400`). Only change the revision, with `merge-upstream.sh --bump`. Leave `MARKETING_VERSION` and `CFBundleVersion` to upstream, and do not run `make next-version`.
 - Release tags are `v` plus the full version. Tags such as `v3.1.4` in this repository belong to upstream.
+- Releases are built by the `release` workflow: with `RELEASE_IN_CI` set to `true`, pushing a version tag publishes one, so ask before pushing a tag. The notes come from `docs/releases/v<version>.md`. See "Releasing" in the README.
 - The updater needs a GitHub release whose asset is called exactly `AllStatus.dmg`, signed by the same team as the running app.
 - Always pass `-R tekgnosis-net/allstatus` to `gh`. In a fork it can pick the upstream repository. Post nothing to `exelban/stats`.
 - For a change to the code, present a short design (approach, files, how it is tested) and wait for a "yes".
