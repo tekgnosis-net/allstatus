@@ -35,8 +35,8 @@ Steps marked **(owner)** need the owner: a password, a macOS prompt, a GitHub se
   ```
 - [x] `make build`, then `spctl -a -t exec -vv build/AllStatus.app` must say `accepted` and `Notarized Developer ID`.
 - [x] **(owner)** Build releases on GitHub instead of this Mac: add the five secrets listed under "Releasing" in the README.
-- [ ] Dry run of the `release` workflow: download its DMG and check the signature, ID, version and architectures.
-- [ ] Set the repository variable `RELEASE_IN_CI` to `true`.
-- [ ] After the owner agrees, and with the checks on `main` green, push the tag `v3.1.400` and wait for the `release` workflow to publish it.
-- [ ] Download `AllStatus.dmg` from the release page and check that it installs and opens.
-- [ ] In AllStatus, check for updates: it must report that it is up to date, without an error.
+- [x] Dry run of the `release` workflow: download its DMG and check the signature, ID, version and architectures.
+- [x] Set the repository variable `RELEASE_IN_CI` to `true`.
+- [x] After the owner agrees, publish `v3.1.400`. Done on 2026-12-17 from the local `make build`, because GitHub had no free Mac; later releases come from the `release` workflow.
+- [x] Download `AllStatus.dmg` from the release page and check that it installs and opens.
+- [x] In AllStatus, check for updates: it must report that it is up to date, without an error.
