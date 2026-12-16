@@ -529,6 +529,16 @@
 "Sync with NTP server" = "Synchroniseer met de NTP-server"; // translategemma:4b
 "Previous month" = "Vorige maand"; // qwen3.8:27b
 "Next month" = "Volgende maand"; // qwen3.8:27b
+"Show events" = "Show events";
+"Number of events" = "Number of events";
+"Calendars" = "Calendars";
+"Calendar access is not granted" = "Calendar access is not granted";
+"Grant access" = "Grant access";
+"Open System Settings" = "Open System Settings";
+"No calendars found" = "No calendars found";
+"No events" = "No events";
+"All day" = "All day";
+"%0 more" = "%0 more";
 
 // Colors
 "Based on utilization" = "Gebaseerd op gebruik";

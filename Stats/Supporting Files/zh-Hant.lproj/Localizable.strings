@@ -529,6 +529,16 @@
 "Sync with NTP server" = "與 NTP 伺服器同步"; // translategemma:4b
 "Previous month" = "上個月"; // gemma4:31b
 "Next month" = "下個月"; // gemma4:31b
+"Show events" = "Show events";
+"Number of events" = "Number of events";
+"Calendars" = "Calendars";
+"Calendar access is not granted" = "Calendar access is not granted";
+"Grant access" = "Grant access";
+"Open System Settings" = "Open System Settings";
+"No calendars found" = "No calendars found";
+"No events" = "No events";
+"All day" = "All day";
+"%0 more" = "%0 more";
 
 // Colors
 "Based on utilization" = "根據使用率";

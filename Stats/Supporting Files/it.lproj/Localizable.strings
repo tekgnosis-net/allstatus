@@ -529,6 +529,16 @@
 "Sync with NTP server" = "Sincronizzazione con il server NTP"; // gemma4:31b
 "Previous month" = "Mese precedente"; // gemma4:31b
 "Next month" = "Prossimo mese"; // gemma4:31b
+"Show events" = "Show events";
+"Number of events" = "Number of events";
+"Calendars" = "Calendars";
+"Calendar access is not granted" = "Calendar access is not granted";
+"Grant access" = "Grant access";
+"Open System Settings" = "Open System Settings";
+"No calendars found" = "No calendars found";
+"No events" = "No events";
+"All day" = "All day";
+"%0 more" = "%0 more";
 
 // Colors
 "Based on utilization" = "Basato sull'utilizzo";
