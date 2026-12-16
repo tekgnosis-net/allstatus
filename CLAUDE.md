@@ -1,6 +1,6 @@
 # AllStatus
 
-macOS menu bar system monitor (Swift, AppKit, macOS 12+). Independent fork of [Stats](https://github.com/exelban/stats) with calendar events in the Clock popup. `README.md` covers users, versions, upstream merges and releases. If `docs/first-release.md` exists, the first release is not finished: continue from its first unticked step.
+macOS menu bar system monitor (Swift, AppKit, macOS 12+). Independent fork of [Stats](https://github.com/exelban/stats) with calendar events in the Clock popup. `README.md` covers users, versions, upstream merges and releases.
 
 ## Names
 - The public identity is AllStatus: `AllStatus.app`, `net.tekgnosis.allstatus` (and IDs under it), team `9TWPX5R6Q9`, data folder `~/Library/Application Support/AllStatus`, repository `tekgnosis-net/allstatus`.
