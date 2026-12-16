@@ -127,6 +127,8 @@ Kit/scripts/merge-upstream.sh            # latest Stats release, or name one: v3
 ```
 The script merges the release, resets the revision to `00` and commits. It stops if there are conflicts, or if the new code brings in upstream identifiers or servers; fix those and run it again with `--continue`. It never pushes.
 
+After a push to `main`, the `smoke test` workflow builds the app, checks its names, versions and servers, launches it on a GitHub Mac and keeps screenshots of it.
+
 | Variable | Default | Meaning |
 | --- | --- | --- |
 | `UPSTREAM_URL` | `https://github.com/exelban/stats.git` | Repository to merge from |
