@@ -144,9 +144,9 @@ Then, for each release:
 Kit/scripts/merge-upstream.sh --bump     # only for a second release of the same Stats version
 make build                               # build, notarize, staple, verify, create AllStatus.dmg
 git push
-gh release create v3.1.400 AllStatus.dmg --title v3.1.400 --generate-notes
+gh release create v3.1.400 AllStatus.dmg -R tekgnosis-net/allstatus --target main --title v3.1.400 --notes "What changed"
 ```
-The tag must be `v` plus the app version, and the file must be called `AllStatus.dmg`; the updater relies on both. It only installs builds signed by the same team as the running app. `NOTARY_PROFILE` selects another keychain profile (default `AC_PASSWORD`).
+The tag must be `v` plus the app version, and the file must be called `AllStatus.dmg`; the updater relies on both. It only installs builds signed by the same team as the running app. Keep `-R` and `--target`: in a fork, `gh` can otherwise pick the Stats repository. `NOTARY_PROFILE` selects another keychain profile (default `AC_PASSWORD`).
 
 Releases can also be built by the `release` workflow. Add the secrets it lists and set the repository variable `RELEASE_IN_CI` to `true`.
 

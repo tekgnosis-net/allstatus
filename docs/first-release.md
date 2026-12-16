@@ -1,0 +1,39 @@
+# First build and release
+
+Progress list for the first signed build on a Mac and the first public release, `v3.1.400`. Tick steps as they are done, and delete this file (and its mention in `CLAUDE.md`) after the last one.
+
+**State on 2026-12-16:** the rename is complete on `main`. On a GitHub Mac, the unsigned app builds, launches, shows its readings and uses its own data folder. Signing, `make archive` with the real certificate, notarization, calendar access, widgets, the fan helper and running next to Stats have not been tested.
+
+Steps marked **(owner)** need the owner: a password, a macOS prompt, a GitHub setting or a look at the screen.
+
+## 1. Repository
+- [ ] **(owner)** On GitHub, under Settings → General, rename the repository to `allstatus`, make `main` the default branch and enable Issues. Never create another repository called `stats` in this account; that would break the redirects.
+- [ ] In this checkout: `git remote set-url origin https://github.com/tekgnosis-net/allstatus.git`, then `git fetch origin && git switch main && git pull`. Stop and ask if the working tree is not clean.
+
+## 2. Build and install
+- [ ] `xcodebuild -version` works, and `security find-identity -v -p codesigning` lists a `Developer ID Application` certificate for team `9TWPX5R6Q9`.
+- [ ] `make archive`. If signing fails, show the exact error and propose a fix before editing the project. Product → Archive in Xcode is the fallback.
+- [ ] Check the result; the ID must be `net.tekgnosis.allstatus` and the version `3.1.400`:
+  ```bash
+  codesign --verify --deep --strict --verbose=2 build/AllStatus.app
+  /usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' -c 'Print CFBundleShortVersionString' build/AllStatus.app/Contents/Info.plist
+  ```
+- [ ] Copy it to Applications and open it: `ditto build/AllStatus.app /Applications/AllStatus.app && open /Applications/AllStatus.app`. Leave Stats installed and running.
+
+## 3. Test
+- [ ] Both apps run at the same time, with no AllStatus report in `~/Library/Logs/DiagnosticReports`.
+- [ ] **(owner)** Clock → Show events asks for calendar access, then shows the events.
+- [ ] **(owner)** The Network popup shows the public IP address.
+- [ ] **(owner)** Desktop widgets show data after enabling "macOS widgets" in Settings.
+- [ ] **(owner)** The fan helper installs and works, if this Mac has fans.
+- [ ] **(owner)** Optional: Export settings in Stats, then Import settings in AllStatus.
+
+## 4. Release
+- [ ] **(owner)** In a separate terminal, store the notarization credentials. It asks for an app-specific password from account.apple.com:
+  ```bash
+  xcrun notarytool store-credentials AC_PASSWORD --apple-id <apple-id> --team-id 9TWPX5R6Q9
+  ```
+- [ ] `make build`, then `spctl -a -t exec -vv build/AllStatus.app` must say `accepted` and `Notarized Developer ID`.
+- [ ] After the owner agrees, and with `main` pushed and its checks green, publish it as described under "Releasing" in the README.
+- [ ] Download `AllStatus.dmg` from the release page and check that it installs and opens.
+- [ ] In AllStatus, check for updates: it must report that it is up to date, without an error.
