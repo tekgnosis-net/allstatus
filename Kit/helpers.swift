@@ -784,11 +784,10 @@ public class ColorView: NSView {
 public enum Fork {
     /// Remote (System Stats) is run by the author of Stats for Stats users, so AllStatus does not offer it.
     public static let remoteAvailable: Bool = false
-    /// The recurring donation window speaks for Stats, not for AllStatus.
-    public static let supportPromptAvailable: Bool = false
+    /// The donation window, button and links are for Stats, not for AllStatus.
+    public static let supportAvailable: Bool = false
     /// Not localized: localizedString() would replace the upstream name in it.
     public static let notice: String = "AllStatus is an independent fork of Stats by Serhiy Mytrovtsiy. It is not affiliated with or endorsed by Stats."
-    public static let supportTitle: String = "Support the author of the original Stats app"
 }
 
 public func localizedString(_ key: String, _ params: String..., comment: String = "") -> String {

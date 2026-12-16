@@ -615,7 +615,7 @@ private class SetupView_end: NSStackView {
         let message: NSTextField = TextView(frame: NSRect(x: 0, y: 0, width: container.frame.width, height: 16))
         message.alignment = .center
         message.font = NSFont.systemFont(ofSize: 13, weight: .regular)
-        message.stringValue = "\(Fork.notice.replacingOccurrences(of: ". ", with: ".\n"))\n\n\(Fork.supportTitle):"
+        message.stringValue = "\(Fork.notice.replacingOccurrences(of: ". ", with: ".\n"))"
         message.toolTip = Fork.notice
         message.isSelectable = false
         
@@ -643,7 +643,9 @@ private class SetupView_end: NSStackView {
         support.addArrangedSubview(patreon)
         
         content.addArrangedSubview(message)
-        content.addArrangedSubview(support)
+        if Fork.supportAvailable {
+            content.addArrangedSubview(support)
+        }
         
         container.addRow(with: [title])
         container.addRow(with: [content])

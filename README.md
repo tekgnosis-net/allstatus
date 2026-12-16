@@ -4,7 +4,7 @@
 
 macOS system monitor in your menu bar, with your calendar events in the clock.
 
-**AllStatus is an independent fork of [Stats](https://github.com/exelban/stats) by [Serhiy Mytrovtsiy](https://github.com/exelban).** It is not affiliated with or endorsed by Stats. Almost all of the code is Serhiy's work; if you find the app useful, please consider [supporting the original author](https://github.com/sponsors/exelban). Please report AllStatus problems [here](https://github.com/tekgnosis-net/allstatus/issues), not to the Stats project.
+**AllStatus is an independent fork of [Stats](https://github.com/exelban/stats) by [Serhiy Mytrovtsiy](https://github.com/exelban).** It is not affiliated with or endorsed by Stats. Almost all of the code is Serhiy's work. Please report AllStatus problems [here](https://github.com/tekgnosis-net/allstatus/issues), not to the Stats project.
 
 <p align="center">
 <img src="docs/images/clock-popup.jpeg" height="420" alt="Clock popup with calendar events">
@@ -16,7 +16,7 @@ macOS system monitor in your menu bar, with your calendar events in the clock.
 - Updates come from the [AllStatus releases](https://github.com/tekgnosis-net/allstatus/releases).
 - Remote (System Stats) is not available, because it runs on the Stats author's service.
 - The public IP address is looked up through Cloudflare instead of the Stats server.
-- There is no recurring donation window.
+- There are no donation requests or links.
 
 AllStatus has its own settings, data folder and fan helper, so it can be installed next to Stats.
 

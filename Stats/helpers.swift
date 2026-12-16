@@ -232,7 +232,7 @@ extension AppDelegate {
     }
     
     public func checkIfShouldShowSupportWindow() {
-        guard Fork.supportPromptAvailable else { return }
+        guard Fork.supportAvailable else { return }
         if !Store.shared.exist(key: "setupProcess") && !Store.shared.exist(key: "runAtLoginInitialized") {
             return
         }
@@ -271,7 +271,7 @@ extension AppDelegate {
     }
     
     public func tryToShowSupportWindow(interaction: Bool = false) {
-        guard Fork.supportPromptAvailable else { return }
+        guard Fork.supportAvailable else { return }
         guard Store.shared.bool(key: "support_pending", defaultValue: false) else { return }
         
         if SystemStats.shared.auth.hasCredentials() {
