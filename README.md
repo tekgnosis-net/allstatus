@@ -135,10 +135,10 @@ After a push to `main`, the `smoke test` workflow builds the app, checks its nam
 | `ALLOW_LEAKS` | `0` | `1` commits even if upstream names or servers were found |
 
 ### Releasing
-Releases are built by the `release` workflow on a GitHub Mac:
+Releases are built by the `release` workflow on a GitHub Mac. It uses an Intel one (`macos-26-intel`), because GitHub is often short of Apple silicon Macs; the app is built for both:
 1. For a second release of the same Stats version, run `Kit/scripts/merge-upstream.sh --bump`.
 2. Write the release notes in `docs/releases/v<version>.md`, commit and push to `main`. Wait until the checks are green.
-3. Optional: do a dry run. It builds and signs the app, but does not notarize or publish it. The DMG is attached to the run.
+3. Optional: do a dry run. It checks the Apple login, then builds and signs the app, but does not notarize or publish it. The DMG is attached to the run.
    ```bash
    gh workflow run release.yaml -R tekgnosis-net/allstatus --ref main -f dry_run=true
    ```

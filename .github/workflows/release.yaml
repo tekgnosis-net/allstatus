@@ -22,7 +22,8 @@ jobs:
   release:
     # Tags only build here once the signing secrets exist and the repository variable RELEASE_IN_CI is "true".
     if: github.event_name == 'workflow_dispatch' || vars.RELEASE_IN_CI == 'true'
-    runs-on: macos-latest
+    # Intel, because GitHub is often short of Apple silicon Macs. The app is built for both.
+    runs-on: macos-26-intel
     env:
       # In a fork, gh can otherwise pick the upstream repository.
       GH_REPO: ${{ github.repository }}
@@ -48,6 +49,20 @@ jobs:
           echo "VERSION=$version" >> "$GITHUB_ENV"
           echo "NOTES=$notes" >> "$GITHUB_ENV"
 
+      # Also in a dry run, so that a wrong Apple login shows up before the build.
+      - name: Check Apple login
+        env:
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+        run: |
+          if ! output=$(xcrun notarytool history --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_PASSWORD" 2>&1); then
+            echo "$output"
+            echo "::error::Apple rejected the notarization login or could not be reached. Check APPLE_ID, APPLE_TEAM_ID and APPLE_APP_SPECIFIC_PASSWORD"
+            exit 1
+          fi
+          echo "Apple accepted the notarization login"
+
       # Pinned to commits: these run while the signing key is available.
       - name: Import signing certificate
         uses: Apple-Actions/import-codesign-certs@288b8ec97b82c66b6f2a6baaf7acc8dfbcbe331c # v7.2.0
@@ -65,11 +80,15 @@ jobs:
 
       - name: Notarize
         if: inputs.dry_run != true
+        env:
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
         run: |
           xcrun notarytool submit build/AllStatus.zip \
-            --apple-id "${{ secrets.APPLE_ID }}" \
-            --team-id "${{ secrets.APPLE_TEAM_ID }}" \
-            --password "${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}" \
+            --apple-id "$APPLE_ID" \
+            --team-id "$APPLE_TEAM_ID" \
+            --password "$APPLE_PASSWORD" \
             --wait
 
       - name: Staple
