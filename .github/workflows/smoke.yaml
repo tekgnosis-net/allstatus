@@ -16,6 +16,7 @@ permissions:
 
 jobs:
   smoke:
+    # Apple silicon on purpose: the other workflows build on Intel Macs.
     runs-on: macos-latest
     timeout-minutes: 30
 
@@ -59,7 +60,7 @@ jobs:
           ls ~/Library/Application\ Support | grep -x AllStatus
           if [ -e ~/Library/Application\ Support/Stats ]; then echo "::error::the app used the Stats data folder"; exit 1; fi
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: screenshots

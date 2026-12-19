@@ -24,6 +24,7 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || vars.RELEASE_IN_CI == 'true'
     # Intel, because GitHub is often short of Apple silicon Macs. The app is built for both.
     runs-on: macos-26-intel
+    timeout-minutes: 60
     env:
       # In a fork, gh can otherwise pick the upstream repository.
       GH_REPO: ${{ github.repository }}
@@ -128,7 +129,7 @@ jobs:
 
       - name: Upload DMG
         if: inputs.dry_run == true
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: AllStatus.dmg
           path: build/AllStatus.dmg

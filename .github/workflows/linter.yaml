@@ -2,6 +2,9 @@ name: Linter
 
 on:
   push:
+    # Branches only: a release tag points at a commit that was already checked.
+    branches:
+      - '**'
     paths:
       - '.github/workflows/linter.yaml'
       - '.swiftlint.yml'
@@ -18,7 +21,8 @@ on:
 
 jobs:
   SwiftLint:
-    runs-on: macos-latest
+    # Intel, because GitHub is often short of Apple silicon Macs. The smoke test covers Apple silicon.
+    runs-on: macos-26-intel
 
     steps:
       - uses: actions/checkout@v7

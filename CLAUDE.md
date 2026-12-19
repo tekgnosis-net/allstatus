@@ -19,7 +19,7 @@ macOS menu bar system monitor (Swift, AppKit, macOS 12+). Independent fork of [S
 | `python3 Kit/scripts/i18n.py` | Translation check; `i18n.py fix` fills missing keys with English |
 | `Kit/scripts/merge-upstream.sh` | Merges the latest Stats release; see the README |
 
-Both `make archive` and `make build` delete `build/` first. A push to `main` runs Linter, build, i18n and a smoke test that launches the app. A job that fails with no steps and no runner was dropped because GitHub had no free Mac: rerun it.
+Both `make archive` and `make build` delete `build/` first. A push to `main` runs Linter, build, i18n and a smoke test that launches the app. The smoke test runs on an Apple silicon Mac, the other Mac jobs and releases on Intel ones. A job that fails with no steps and no runner was dropped because GitHub had no free Mac: rerun it.
 
 ## Rules
 - Version: upstream's `MARKETING_VERSION` plus the two-digit `ALLSTATUS_REVISION` (3.1.4 + 00 = `3.1.400`). Only change the revision, with `merge-upstream.sh --bump`. Leave `MARKETING_VERSION` and `CFBundleVersion` to upstream, and do not run `make next-version`.

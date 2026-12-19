@@ -14,7 +14,8 @@ concurrency:
 
 jobs:
   build:
-    runs-on: macos-latest
+    # Intel, because GitHub is often short of Apple silicon Macs. The smoke test covers Apple silicon.
+    runs-on: macos-26-intel
 
     steps:
       - uses: actions/checkout@v7
